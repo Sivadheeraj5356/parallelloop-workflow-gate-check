@@ -1,0 +1,33 @@
+{
+  "name": "Customer refund agent",
+  "owner": "Support operations",
+  "purpose": "Answer order questions and prepare reviewed refund actions",
+  "steps": [
+    {
+      "name": "Load policy and order context",
+      "type": "retrieval",
+      "context_sources": ["order_db", "refund_policy"]
+    },
+    {
+      "name": "Draft resolution",
+      "type": "agent",
+      "context_sources": ["order_db", "refund_policy"]
+    },
+    {
+      "name": "Ops approval",
+      "type": "approval",
+      "approver_role": "Support lead"
+    },
+    {
+      "name": "Issue approved refund",
+      "type": "tool",
+      "action": "issue_refund"
+    },
+    {
+      "name": "Refund quality check",
+      "type": "evaluation",
+      "metric": "grounded_answer_accuracy",
+      "threshold": 0.98
+    }
+  ]
+}
